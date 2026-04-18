@@ -3,5 +3,31 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
+    "idle-angular-session": {
+      "projectType": "library",
+      "root": "projects/idle-angular-session",
+      "sourceRoot": "projects/idle-angular-session/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/idle-angular-session/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/idle-angular-session/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/idle-angular-session/tsconfig.spec.json"
+          }
+        }
+      }
+    }
   }
 }
